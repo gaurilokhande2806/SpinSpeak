@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SpinSpeak — spin a topic, speak for a minute</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='15' fill='%23ff5c39'/><circle cx='16' cy='16' r='6' fill='white'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a class="logo" href="./"><i></i>SpinSpeak</a>
+  <nav>
+    <button data-mode="cuff" class="on">Off the Cuff</button>
+    <button data-mode="research">Deep Research</button>
+    <button data-mode="history">My Progress</button>
+  </nav>
+</header>
+
+<main>
+  <section id="stage">
+    <h1 id="headline"></h1>
+    <p id="sub"></p>
+    <div id="chips"></div>
+
+    <div class="reel" id="reel"><div id="strip"><div class="slot">Press spin to get your topic</div></div></div>
+
+    <div class="row" id="pick">
+      <button class="primary" id="spin">Spin</button>
+      <button class="ghost" id="go" hidden></button>
+    </div>
+
+    <div id="research" class="card" hidden>
+      <div class="clock" id="rclock">10:00</div>
+      <p>Research this topic, then note a few points. Notes are hidden while you speak.</p>
+      <p><a id="search" target="_blank" rel="noopener">Search the web ↗</a> · <a id="wiki" target="_blank" rel="noopener">Wikipedia ↗</a></p>
+      <textarea id="notes" rows="6" placeholder="Hook, three points, closing line…"></textarea>
+      <div class="row"><button class="primary" id="ready">I'm ready to speak</button></div>
+    </div>
+
+    <div id="speak" class="card" hidden>
+      <div class="ring" id="ring"><div><b id="sclock">60</b><span id="state">ready</span></div></div>
+      <div class="meter"><i id="level"></i></div>
+      <div class="row">
+        <button class="primary" id="stop" hidden>Stop &amp; get feedback</button>
+        <button class="ghost" id="cancel">Cancel</button>
+      </div>
+    </div>
+
+    <p id="msg" role="status"></p>
+
+    <div id="after" hidden>
+      <audio id="playback" controls></audio>
+      <div class="row">
+        <button class="primary" id="retry" hidden>Retry feedback</button>
+        <button class="ghost" id="again">Speak again on this topic</button>
+      </div>
+    </div>
+    <div id="feedback"></div>
+  </section>
+
+  <section id="history" hidden></section>
+</main>
+
+<footer>Your recording goes to Google's Gemini API for feedback. On the free tier Google may use it to improve its products, so avoid personal details.</footer>
+<script src="topics.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
